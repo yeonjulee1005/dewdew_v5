@@ -179,10 +179,8 @@ const { data: navigation } = await useAsyncData('navigation', () => {
 // 대소문자·trailing slash 변형이 각자 canonical을 갖지 않도록 정규화
 const pageUrl = computed(() => `${site.url}${route.path.toLowerCase().replace(/\/+$/, '') || '/'}`)
 
-const ogImage = computed(() => {
-  const imageUrl = extractFirstImage(blog.value)
-  return imageUrl || `${site.url}/image/web-app-manifest-512x512.png`
-})
+const postImage = computed(() => extractFirstImage(blog.value))
+const ogImage = computed(() => postImage.value || `${site.url}/image/web-app-manifest-512x512.png`)
 
 // 글 상세 여부 (/blog 목록 = index.md)
 const isPost = computed(() => !!blog.value && !blog.value.id?.includes('index'))
@@ -199,7 +197,8 @@ useHead({
       { property: 'og:type', content: isPost.value ? 'article' : 'website' },
       // 이미지 크기·포맷은 글마다 달라 width/height/type을 선언하지 않음 (useAppSeo 기본값 대체)
       { property: 'og:image', content: ogImage.value },
-      { name: 'twitter:card', content: 'summary_large_image' },
+      // 글 이미지가 있을 때만 큰 카드 — 기본 이미지(512×512 아이콘)는 summary
+      { name: 'twitter:card', content: postImage.value ? 'summary_large_image' : 'summary' },
       { name: 'twitter:image', content: ogImage.value },
     ]
 
@@ -242,20 +241,6 @@ const blogPostingSchema = () => {
   ]
 }
 useSchemaOrg(computed(blogPostingSchema))
-
-// 블로그 목록(/blog)에만 사이트 소개 FAQ 노출 — 글 상세에는 본문과 무관한 FAQ를 넣지 않음
-if (!isPost.value) {
-  useSchemaFaq({
-    mainEntity: [
-      {
-        name: 'What is Dewdew Blog?',
-        acceptedAnswer: {
-          text: 'Dewdew Blog is a development tech and retrospective blog.',
-        },
-      },
-    ],
-  })
-}
 
 // Accordion items 생성
 const accordionItems = computed(() => {

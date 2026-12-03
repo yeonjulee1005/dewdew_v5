@@ -23,23 +23,6 @@ definePageMeta({
   layout: 'default',
   robots: 'noindex, nofollow',
 })
-
-useSchemaFaq({
-  mainEntity: [
-    {
-      name: 'What is Dewdew AI Components?',
-      acceptedAnswer: {
-        text: 'Dewdew AI Components is a list of server components displayed when answering Dewdew AI.',
-      },
-    },
-    {
-      name: 'How to make Dewdew AI Components?',
-      acceptedAnswer: {
-        text: 'Dewdew AI Components is a list of server components displayed when answering Dewdew AI.',
-      },
-    },
-  ],
-})
 </script>
 
 <template>

@@ -8,17 +8,6 @@ definePageMeta({
   layout: 'default',
 })
 
-useSchemaFaq({
-  mainEntity: [
-    {
-      name: 'What is Dewdew Three.js?',
-      acceptedAnswer: {
-        text: 'Dewdew Three.js is a list of WebGL works created with Three.js.',
-      },
-    },
-  ],
-})
-
 // API에서 작업물 데이터 가져오기
 const { data: threejsData } = await useFetch('/api/resume/threejs', {
   method: 'GET',
