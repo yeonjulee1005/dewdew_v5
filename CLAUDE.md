@@ -11,7 +11,7 @@ AI 에이전트·기여자용 프로젝트 참고 문서입니다. 서비스 소
 | Framework | [Nuxt 4](https://nuxt.com) · Vue 3 · TypeScript |
 | UI | [Nuxt UI 4](https://ui.nuxt.com) · Tailwind CSS 4 · Sass |
 | 상태 | [Pinia](https://pinia.vuejs.org) · pinia-plugin-persistedstate |
-| i18n | [@nuxtjs/i18n](https://i18n.nuxtjs.org) (ko/en, strategy: no_prefix) |
+| i18n | [@nuxtjs/i18n](https://i18n.nuxtjs.org) (ko/en, strategy: prefix_except_default — en은 `/en/…`) |
 | Database | [Supabase](https://supabase.com) (PostgreSQL · pgvector) |
 | AI | OpenAI API · Supabase Edge Functions (RAG) |
 | SEO/AEO | [@nuxtjs/seo](https://nuxtseo.com) · nuxt-aeo · schema.org |
@@ -72,6 +72,9 @@ dewdew_v5/
 | `/` | 메인 포트폴리오 | index |
 | `/ai` | AI 채팅 | index |
 | `/ai/components` | 동적 컴포넌트 데모 | noindex |
+| `/threejs` | Three.js WebGL 작업물 | index |
+| `/blog/**` | 회고 블로그 (한국어만, `/en` 없음) | index |
+| `/en/…` | 영어판 (`/en`, `/en/ai`, `/en/threejs`) | index |
 
 ---
 
@@ -173,6 +176,7 @@ bun run lint:fix
 - locale 파일: `i18n/locales/ko.ts`, `i18n/locales/en.ts`
 - 키 추가·수정 시 **ko.ts / en.ts 동시 반영** 필수
 - SEO 메타: `i18n/locales` `seo.*` 키 + `usePageSeo()` 사용
+- 내부 링크는 `useLocalePath()` 경유 (en은 `/en/…`). 번역 없는 페이지(블로그)는 `defineI18nRoute({ locales: ['ko'] })`
 
 ### 커밋 컨벤션
 
@@ -214,8 +218,9 @@ bun run lint:fix
 
 ## SEO / AEO
 
-- **Index**: `/`, `/ai`
+- **Index**: `/`, `/ai`, `/threejs`, `/blog/**` + 영어판 `/en/…`
 - **Noindex**: `/ai/components` — `definePageMeta({ robots: 'noindex, nofollow' })`
+- 다국어: 언어별 URL(`/en`) + hreflang은 `useLocaleHead` — 상세는 `.claude/rules/seo-nuxt.md`
 - `public/_robots.txt` 사용 금지 — `@nuxtjs/robots` 단일 소스
 - canonical·OG URL: `useSiteConfig().url` + `route.path` (절대 URL)
 - SEO 관련 작업 시 `.claude/rules/seo-nuxt.md` 참고
