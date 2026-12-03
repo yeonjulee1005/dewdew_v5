@@ -2,9 +2,11 @@
 import { track } from '@vercel/analytics'
 import AThemeChange from '../a/ThemeChange.client.vue'
 
+const localePath = useLocalePath()
+
 const moveToMain = () => {
   track('move_to_main', { path: '/ai' })
-  navigateTo('/ai')
+  navigateTo(localePath('/ai'))
 }
 </script>
 
