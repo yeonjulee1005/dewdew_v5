@@ -1,47 +1,53 @@
 export default {
   pageTitle: {
     yeonju: 'Developer Yeonju Lee',
-    dewdew: 'Dewdew Portfolio Website',
+    dewdew: 'Software Engineer Dewdew Website',
     ai: 'Dewdew, Ask Dewdew AI',
     aiComponents: 'Dewdew, AI Components',
-    threejs: 'Dewdew, Three.js Jobs',
+    threejs: 'Three.js WebGL Works',
     blog: 'Blog',
   },
   seo: {
     index: {
-      title: 'Dewdew | Software Engineer Yeonju Lee',
-      description: 'Dewdew is a website of Software Engineer Yeonju Lee. I am interested in frontend development (Nuxt4) and have contributed to the Nuxt4 framework ecosystem.',
+      // vue-i18n treats '|' as a plural separator — keep it out of titles (titleTemplate appends ' | site name')
+      title: 'Yeonju Lee',
+      description: 'Dewdew is the website of Software Engineer Yeonju Lee, who cares deeply about products, builds with ownership, and contributes to the Nuxt 4 ecosystem. Explore the AI chat, the retrospective blog, and Three.js works.',
+      // Site summary hidden from the home screen (sr-only) — for crawlers, AI, and screen readers
+      summaryTitle: 'About the Dewdew website',
+      summary: 'On this site you can ask an AI directly about the career and projects of Software Engineer Yeonju Lee (Dewdew), and read a retrospective blog about development and career.',
+      linkAi: 'Ask the AI about Yeonju Lee',
+      linkBlog: 'Read the retrospective blog',
     },
     ai: {
       title: 'Dewdew, Ask Dewdew AI',
-      description: 'Ask me about me based on LLM+RAG+AGENT.',
+      description: 'Ask an LLM and RAG powered AI about Software Engineer Yeonju Lee (Dewdew): career, tech stack, and projects. Answers come with info cards built from resume data.',
     },
     aiComponents: {
       title: 'Dewdew AI Components',
       description: 'The list of server components displayed when answering Dewdew AI.',
     },
     threejs: {
-      title: 'A list of WebGL works created with Three.js.',
-      description: 'A list of WebGL works created with Three.js.',
+      title: 'Three.js WebGL Works',
+      description: 'A collection of WebGL 3D works built with Three.js by Software Engineer Yeonju Lee (Dewdew). Select a work to open its live demo in a new window.',
     },
     blog: {
       title: 'Dewdew, Reflect on the past.',
-      description: 'Reflect on the past by looking back on the past.',
+      description: 'The retrospective blog of Software Engineer Yeonju Lee (Dewdew), with monthly and yearly reflections on frontend development, team leadership, career changes, and life.',
     },
   },
   seoTitle: {
     intro: 'Dewdew | Software Engineer Yeonju Lee',
     ai: 'Dewdew, Ask Dewdew AI',
     aiComponents: 'Dewdew AI Components',
-    threejs: 'A list of WebGL works created with Three.js.',
+    threejs: 'Three.js WebGL Works',
     blog: 'Dewdew, Reflect on the past.',
   },
   seoDescription: {
     intro: 'Dewdew is a website of Software Engineer Yeonju Lee. I am interested in frontend development (Nuxt4) and have contributed to the Nuxt4 framework ecosystem.',
-    ai: 'Ask me about me based on LLM+RAG+AGENT.',
+    ai: 'Ask an LLM and RAG powered AI about Software Engineer Yeonju Lee (Dewdew): career, tech stack, and projects. Answers come with info cards built from resume data.',
     aiComponents: 'The list of server components displayed when answering Dewdew AI.',
-    threejs: 'A list of WebGL works created with Three.js.',
-    blog: 'Reflect on the past by looking back on the past.',
+    threejs: 'A collection of WebGL 3D works built with Three.js by Software Engineer Yeonju Lee (Dewdew). Select a work to open its live demo in a new window.',
+    blog: 'The retrospective blog of Software Engineer Yeonju Lee (Dewdew), with monthly and yearly reflections on frontend development, team leadership, career changes, and life.',
   },
   externalMenu: {
     SMC001: 'Dewdew World',

@@ -1,47 +1,53 @@
 export default {
   pageTitle: {
     yeonju: '개발자 이연주',
-    dewdew: 'Dewdew Portfolio Website',
+    dewdew: 'Software Engineer Dewdew Website',
     ai: 'Dewdew, AI에게 묻다',
     aiComponents: 'Dewdew, AI Components',
-    threejs: 'Dewdew, Three.js Jobs',
+    threejs: 'Three.js WebGL 작업물',
     blog: '회고 블로그',
   },
   seo: {
     index: {
-      title: 'Dewdew | Software Engineer 이연주',
-      description: 'Dewdew는 소프트웨어 엔지니어 이연주의 웹페이지 입니다. 제품에 대한 많은 고민과 주도적인 개발을 지향하고 있습니다. Nuxt4 프레임워크 생태계에 기여하고 있습니다.',
+      // vue-i18n은 '|'를 복수형 구분자로 해석함 — 제목에 '|' 금지 (titleTemplate이 ' | 사이트명'을 붙임)
+      title: '이연주',
+      description: 'Dewdew는 소프트웨어 엔지니어 이연주의 웹사이트입니다. 제품을 깊이 고민하고 주도적으로 개발하는 것을 지향하며, Nuxt 4 생태계에 기여하고 있습니다. AI 채팅, 회고 블로그, Three.js 작업물을 만나보세요.',
+      // 홈 화면에는 노출하지 않는(sr-only) 사이트 소개 — 크롤러·AI·스크린리더용
+      summaryTitle: 'Dewdew 웹사이트 소개',
+      summary: '이 사이트에서는 소프트웨어 엔지니어 이연주(Dewdew)의 경력과 프로젝트를 AI에게 직접 물어보고, 개발과 커리어를 돌아보는 회고 블로그를 읽을 수 있습니다.',
+      linkAi: 'AI에게 이연주에 대해 물어보기',
+      linkBlog: '회고 블로그 읽기',
     },
     ai: {
       title: 'Dewdew, AI에게 묻다',
-      description: 'LLM+RAG+AGENT 기반의 AI에게 저에 대해서 물어보세요.',
+      description: 'LLM과 RAG 기반 AI에게 소프트웨어 엔지니어 이연주(Dewdew)의 경력, 기술 스택, 프로젝트를 물어보세요. 이력서 데이터를 바탕으로 답변과 정보 카드를 보여줍니다.',
     },
     aiComponents: {
       title: 'Dewdew AI에서 사용한 컴포넌트 목록입니다',
       description: 'Dewdew AI 답변시 표시되는 서버컴포넌트 리스트입니다.',
     },
     threejs: {
-      title: 'Three.js 를 이용한 WebGL 작업물에 대한 목록입니다.',
-      description: 'Three.js 를 이용한 WebGL 작업물에 대한 목록입니다.',
+      title: 'Three.js WebGL 작업물',
+      description: '소프트웨어 엔지니어 이연주(Dewdew)가 Three.js로 만든 WebGL 3D 작업물 모음입니다. 작업을 선택하면 실제로 동작하는 데모를 새 창에서 볼 수 있습니다.',
     },
     blog: {
       title: 'Dewdew, 회고하다.',
-      description: '지난 일들을 되돌아보며, 생각하다.',
+      description: '소프트웨어 엔지니어 이연주(Dewdew)의 회고 블로그입니다. 프론트엔드 개발, 팀 리딩, 커리어 변화와 일상을 월간·연간 회고로 기록합니다.',
     },
   },
   seoTitle: {
     intro: 'Dewdew | Software Engineer 이연주',
     ai: 'Dewdew, AI에게 묻다',
     aiComponents: 'Dewdew AI에서 사용한 컴포넌트 목록입니다',
-    threejs: 'Three.js 를 이용한 WebGL 작업물에 대한 목록입니다.',
+    threejs: 'Three.js WebGL 작업물',
     blog: 'Dewdew, 회고하다.',
   },
   seoDescription: {
     intro: 'Dewdew는 소프트웨어 엔지니어 이연주의 웹페이지 입니다. 제품에 대한 많은 고민과 주도적인 개발을 지향하고 있습니다. Nuxt4 프레임워크 생태계에 기여하고 있습니다.',
-    ai: 'LLM+RAG+AGENT 기반의 AI에게 저에 대해서 물어보세요.',
+    ai: 'LLM과 RAG 기반 AI에게 소프트웨어 엔지니어 이연주(Dewdew)의 경력, 기술 스택, 프로젝트를 물어보세요. 이력서 데이터를 바탕으로 답변과 정보 카드를 보여줍니다.',
     aiComponents: 'Dewdew AI 답변시 표시되는 서버컴포넌트 리스트입니다.',
-    threejs: 'Three.js 를 이용한 WebGL 작업물에 대한 목록입니다.',
-    blog: '지난 일들을 되돌아보며, 생각하다.',
+    threejs: '소프트웨어 엔지니어 이연주(Dewdew)가 Three.js로 만든 WebGL 3D 작업물 모음입니다. 작업을 선택하면 실제로 동작하는 데모를 새 창에서 볼 수 있습니다.',
+    blog: '소프트웨어 엔지니어 이연주(Dewdew)의 회고 블로그입니다. 프론트엔드 개발, 팀 리딩, 커리어 변화와 일상을 월간·연간 회고로 기록합니다.',
   },
   externalMenu: {
     SMC001: '듀듀월드',
