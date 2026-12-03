@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { idle, reset } = useIdle(60 * 1000)
+const localePath = useLocalePath()
 usePageSeo('index')
 
 definePageMeta({
@@ -31,7 +32,7 @@ useSchemaFaq({
 
 watch(idle, (idleValue) => {
   if (idleValue) {
-    navigateTo('/ai')
+    navigateTo(localePath('/ai'))
     reset()
   }
 })
@@ -43,5 +44,30 @@ watch(idle, (idleValue) => {
     <IntroTypeTitle />
     <IntroTransitionMessage />
     <IntroController />
+    <!-- 화면에는 노출하지 않는 사이트 소개 + 주요 페이지 링크 (SSR) — 크롤러·AI 검색·스크린리더용 -->
+    <section
+      class="sr-only"
+      aria-labelledby="home-summary-title"
+    >
+      <h2 id="home-summary-title">
+        {{ $t('seo.index.summaryTitle') }}
+      </h2>
+      <p>{{ $t('seo.index.summary') }}</p>
+      <nav>
+        <ul>
+          <li>
+            <NuxtLink :to="localePath('/ai')">
+              {{ $t('seo.index.linkAi') }}
+            </NuxtLink>
+          </li>
+          <li>
+            <!-- 블로그는 한국어만 있으므로 언어와 무관하게 /blog -->
+            <NuxtLink :to="localePath('/blog', 'ko')">
+              {{ $t('seo.index.linkBlog') }}
+            </NuxtLink>
+          </li>
+        </ul>
+      </nav>
+    </section>
   </div>
 </template>

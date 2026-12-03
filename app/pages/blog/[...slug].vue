@@ -2,6 +2,9 @@
 import { track } from '@vercel/analytics'
 import Giscus from '@giscus/vue'
 
+// 블로그 글은 한국어만 있음 — 영어판(/en/blog/**) 경로를 만들지 않아 번역 없는 페이지에 hreflang이 붙지 않게 함
+defineI18nRoute({ locales: ['ko'] })
+
 const { t, locale } = useI18n()
 const route = useRoute()
 const site = useSiteConfig()
@@ -173,12 +176,16 @@ const { data: navigation } = await useAsyncData('navigation', () => {
 })
 
 // og:image URL 계산
-const pageUrl = computed(() => `${site.url}${route.path}`)
+// 대소문자·trailing slash 변형이 각자 canonical을 갖지 않도록 정규화
+const pageUrl = computed(() => `${site.url}${route.path.toLowerCase().replace(/\/+$/, '') || '/'}`)
 
 const ogImage = computed(() => {
   const imageUrl = extractFirstImage(blog.value)
   return imageUrl || `${site.url}/image/web-app-manifest-512x512.png`
 })
+
+// 글 상세 여부 (/blog 목록 = index.md)
+const isPost = computed(() => !!blog.value && !blog.value.id?.includes('index'))
 
 // SEO 메타 태그 설정 (blog가 로드된 후에 호출)
 useHead({
@@ -189,17 +196,15 @@ useHead({
       { property: 'og:title', content: blog.value?.title || t('seoTitle.blog') },
       { property: 'og:description', content: blog.value?.description || t('seoDescription.blog') },
       { property: 'og:url', content: pageUrl.value },
-      { property: 'og:type', content: 'article' },
+      { property: 'og:type', content: isPost.value ? 'article' : 'website' },
+      // 이미지 크기·포맷은 글마다 달라 width/height/type을 선언하지 않음 (useAppSeo 기본값 대체)
       { property: 'og:image', content: ogImage.value },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
-      { property: 'og:image:type', content: 'image/webp' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:image', content: ogImage.value },
     ]
 
     // 블로그 포스트인 경우 추가 메타 태그
-    if (blog.value && !blog.value.id?.includes('index')) {
+    if (blog.value && isPost.value) {
       baseMeta.push(
         { property: 'article:published_time', content: blog.value.date ? new Date(blog.value.date).toISOString() : '' },
         { property: 'article:author', content: blog.value.author || '이연주' },
@@ -215,22 +220,42 @@ useHead({
   }),
   link: computed(() => [
     { rel: 'canonical', href: pageUrl.value },
-    { rel: 'alternate', hreflang: 'x-default', href: pageUrl.value },
-    { rel: 'alternate', hreflang: 'ko', href: pageUrl.value },
-    { rel: 'alternate', hreflang: 'en', href: pageUrl.value },
   ]),
 })
 
-useSchemaFaq({
-  mainEntity: [
-    {
-      name: 'What is Dewdew Blog?',
-      acceptedAnswer: {
-        text: 'Dewdew Blog is an Development Tech retrospective blog.',
+// 글 상세: BlogPosting (author는 nuxt.config schemaOrg.identity Person으로 자동 연결)
+const blogPostingSchema = () => {
+  if (!isPost.value || !blog.value) return []
+  const published = blog.value.date
+  const modified = blog.value.updated ?? blog.value.date
+  return [
+    defineArticle({
+      '@type': 'BlogPosting',
+      'headline': blog.value.title,
+      'description': blog.value.description,
+      'image': ogImage.value,
+      'datePublished': published ? new Date(published).toISOString() : undefined,
+      'dateModified': modified ? new Date(modified).toISOString() : undefined,
+      'keywords': Array.isArray(blog.value.tags) ? blog.value.tags : undefined,
+      'inLanguage': 'ko-KR',
+    }),
+  ]
+}
+useSchemaOrg(computed(blogPostingSchema))
+
+// 블로그 목록(/blog)에만 사이트 소개 FAQ 노출 — 글 상세에는 본문과 무관한 FAQ를 넣지 않음
+if (!isPost.value) {
+  useSchemaFaq({
+    mainEntity: [
+      {
+        name: 'What is Dewdew Blog?',
+        acceptedAnswer: {
+          text: 'Dewdew Blog is a development tech and retrospective blog.',
+        },
       },
-    },
-  ],
-})
+    ],
+  })
+}
 
 // Accordion items 생성
 const accordionItems = computed(() => {

@@ -1,6 +1,6 @@
 ---
 title: Blog Home
-description: 개발자 이연주의 블로그입니다.
+description: 소프트웨어 엔지니어 이연주(Dewdew)의 회고 블로그입니다. 프론트엔드 개발, 팀 리딩, 커리어 변화와 일상을 월간·연간 회고로 기록합니다.
 isDraft: false
 authors:
   - name: "개발자 이연주"
