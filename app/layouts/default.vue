@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { track } from '@vercel/analytics'
 
-const { path } = useRoute()
+const route = useRoute()
+const localePath = useLocalePath()
+const routeBaseName = useRouteBaseName()
 const { isDesktopOrTablet, isMobileOrTablet } = useDevice()
 const { t } = useI18n()
 
@@ -11,7 +13,8 @@ const slideoverTitle = computed(() => t('menu.title'))
 const handlePagination = (path: string, external: boolean = false) => {
   external
     ? navigateTo(path, { external: true, open: { target: '_blank' } })
-    : navigateTo(path)
+    // 블로그는 한국어만 있으므로 ko 경로로 이동, 나머지는 현재 언어 경로로
+    : navigateTo(path.startsWith('/blog') ? localePath(path, 'ko') : localePath(path))
 
   track('page_view', { path })
 
@@ -22,7 +25,7 @@ const handlePagination = (path: string, external: boolean = false) => {
 <template>
   <div
     class="relative w-dvw xl:w-[1024px] flex flex-col"
-    :class="path === '/ai' ? 'h-screen' : 'min-h-screen'"
+    :class="routeBaseName(route) === 'ai' ? 'h-screen' : 'min-h-screen'"
   >
     <header class="h-20 flex items-center justify-between gap-x-4 px-4 shrink-0">
       <NuxtImg
@@ -36,7 +39,7 @@ const handlePagination = (path: string, external: boolean = false) => {
         loading="eager"
         :quality="80"
         :alt="t('texts.logo')"
-        @click="navigateTo('/ai')"
+        @click="navigateTo(localePath('/ai'))"
       />
       <div class="flex-auto" />
       <AForecast v-if="isDesktopOrTablet" />

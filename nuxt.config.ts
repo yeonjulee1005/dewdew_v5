@@ -5,6 +5,12 @@ import packageJson from './package.json'
 // 프로덕션 환경 체크
 const isProduction = process.env.NODE_ENV === 'production'
 const isVercelProduction = process.env.VERCEL_ENV === 'production'
+// 운영은 항상 https://www.dewdew.dev (Vercel preview URL 제외)
+// 비운영 빌드: 명시 URL → Vercel preview URL → 운영 URL 순 (localhost는 site-config가 invalid 처리)
+const siteUrl = isVercelProduction
+  ? 'https://www.dewdew.dev'
+  : (process.env.NUXT_PUBLIC_SITE_URL
+    ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://www.dewdew.dev'))
 
 export default defineNuxtConfig({
   modules: [
@@ -70,14 +76,10 @@ export default defineNuxtConfig({
     '~/assets/css/main.css',
   ],
   site: {
-    name: 'Dewdew Dev Portfolio Website',
-    description: 'Dewdew, Software Engineer.',
-    // 프로덕션에서는 항상 https://www.dewdew.dev 사용 (Vercel preview URL 제외)
-    // 비운영 빌드: 명시 URL → Vercel preview URL → 운영 URL 순 (localhost는 site-config가 invalid 처리)
-    url: isVercelProduction
-      ? 'https://www.dewdew.dev'
-      : (process.env.NUXT_PUBLIC_SITE_URL
-        ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://www.dewdew.dev')),
+    name: 'Software Engineer Dewdew Website',
+    // llms.txt 첫머리 요약에도 사용
+    description: 'Website of Software Engineer Yeonju Lee (Dewdew): an AI chat that answers questions about Yeonju Lee\'s career and projects, a retrospective blog, and Three.js WebGL works. Available in Korean and English (/en).',
+    url: siteUrl,
     defaultLocale: 'ko',
     indexable: true,
   },
@@ -172,7 +174,9 @@ export default defineNuxtConfig({
         prerender: true,
       },
       // Three.js 페이지 정적 렌더링 (프로덕션에서만)
+      '/en': { prerender: isProduction },
       '/threejs': { prerender: isProduction },
+      '/en/threejs': { prerender: isProduction },
       // 서비스 워커 파일을 정적 파일로 처리 (Vue Router에서 제외)
       '/sw.js': {
         prerender: false,
@@ -292,17 +296,18 @@ export default defineNuxtConfig({
   },
   i18n: {
     langDir: 'locales',
+    // 언어별 URL: ko = / (기존 URL 유지), en = /en/... — hreflang·sitemap alternate의 전제
+    // language(BCP 47)는 html lang·hreflang·og:locale에 사용, baseUrl 없으면 hreflang이 상대경로로 나와 무효
+    baseUrl: siteUrl,
     locales: [
-      { code: 'ko', file: 'ko.ts' },
-      { code: 'en', file: 'en.ts' },
+      { code: 'ko', language: 'ko-KR', name: '한국어', file: 'ko.ts' },
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.ts' },
     ],
     defaultLocale: 'ko',
-    strategy: 'no_prefix',
-    detectBrowserLanguage: {
-      useCookie: false,
-      alwaysRedirect: false,
-      redirectOn: 'root',
-    },
+    strategy: 'prefix_except_default',
+    // 브라우저 언어로 자동 리디렉션하지 않음 — JS를 렌더링하는 Googlebot(en-US)이 / → /en 으로 이동해
+    // 한국어판이 색인에서 빠질 수 있음. 영어 사용자는 검색 결과(hreflang)와 언어 전환 버튼으로 /en 에 도달
+    detectBrowserLanguage: false,
   },
   icon: {
     serverBundle: {
@@ -544,6 +549,7 @@ export default defineNuxtConfig({
       type: 'module',
     },
   },
+  // i18n 경로(/en/ai/components)는 @nuxtjs/robots가 자동 추가
   robots: {
     disallow: ['/ai/components'],
   },
@@ -559,14 +565,11 @@ export default defineNuxtConfig({
       ],
     },
   },
+  // 페이지(ko·en alternate 자동)와 content 블로그 컬렉션에서 자동 수집
   sitemap: {
-    exclude: ['/ai/components'],
-    urls: [
-      { loc: '/', priority: 1, changefreq: 'monthly' },
-      { loc: '/ai', priority: 0.9, changefreq: 'monthly' },
-      { loc: '/threejs', priority: 0.8, changefreq: 'monthly' },
-      { loc: '/blog', priority: 0.8, changefreq: 'weekly' },
-    ],
+    // i18n 사용 시 기본값은 언어별 분할 sitemap(index) — 검색 콘솔에 제출하는 /sitemap.xml 단일 파일 유지 (ko·en alternate는 그대로 포함)
+    sitemaps: false,
+    exclude: ['/ai/components', '/en/ai/components'],
   },
   stylelint: {
     lintOnStart: true,
@@ -586,6 +589,8 @@ export default defineNuxtConfig({
         '/ai/**',
         '/threejs',
         '/threejs/**',
+        '/en',
+        '/en/**',
       ],
       cookieRedirect: false, // 쿠키 기반 리디렉션 비활성화
     },

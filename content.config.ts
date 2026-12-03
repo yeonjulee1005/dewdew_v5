@@ -1,4 +1,5 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
+import { defineSitemapSchema } from '@nuxtjs/sitemap/content'
 
 export default defineContentConfig({
   collections: {
@@ -16,6 +17,16 @@ export default defineContentConfig({
         author: z.string(),
         category: z.string(),
         isDraft: z.boolean().optional().default(false),
+        // 블로그 글을 /sitemap.xml에 포함 (초안 제외, lastmod = updated ?? date)
+        sitemap: defineSitemapSchema({
+          z,
+          name: 'blog',
+          filter: entry => !entry.isDraft,
+          onUrl(url, entry) {
+            const lastmod = entry.updated ?? entry.date
+            if (lastmod) url.lastmod = lastmod
+          },
+        }),
         content: z.string(),
         seo: z.intersection(
           z.object({

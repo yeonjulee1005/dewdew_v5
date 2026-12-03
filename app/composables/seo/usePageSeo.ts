@@ -7,7 +7,9 @@ export const usePageSeo = (page: SeoPageKey) => {
 
   const title = t(`seo.${page}.title`)
   const description = t(`seo.${page}.description`)
-  const pageUrl = `${site.url}${route.path}`
+  // 대소문자·trailing slash 변형(/AI, /blog/)이 각자 canonical을 갖지 않도록 정규화
+  const path = route.path.toLowerCase().replace(/\/+$/, '') || '/'
+  const pageUrl = `${site.url}${path}`
 
   useSeoMeta({
     title,
@@ -19,12 +21,8 @@ export const usePageSeo = (page: SeoPageKey) => {
     twitterDescription: description,
   })
 
+  // hreflang은 useAppSeo(useLocaleHead)가 언어판별로 생성
   useHead({
-    link: [
-      { rel: 'canonical', href: pageUrl },
-      { rel: 'alternate', hreflang: 'x-default', href: pageUrl },
-      { rel: 'alternate', hreflang: 'ko', href: pageUrl },
-      { rel: 'alternate', hreflang: 'en', href: pageUrl },
-    ],
+    link: [{ rel: 'canonical', href: pageUrl }],
   })
 }

@@ -20,13 +20,18 @@
 
 ## 페이지 정책
 
-- **Index**: `/`, `/guide`
-- **Noindex**: `/testing` — `definePageMeta({ robots: 'noindex, nofollow' })` + sitemap·robots exclude
+- **Index**: `/`, `/ai`, `/threejs`, `/blog/**` (+ 영어판 `/en`, `/en/ai`, `/en/threejs`)
+- **Noindex**: `/ai/components` — `definePageMeta({ robots: 'noindex, nofollow' })` + sitemap·robots exclude
 
-## i18n (`strategy: no_prefix`)
+## i18n (`strategy: prefix_except_default`)
 
-- 동일 URL, locale cookie 전환 → `html lang`은 `useI18n().locale` 동기화
-- hreflang: `x-default`, `ko`, `en` 동일 URL
+- 언어별 URL: ko = `/…`(접두어 없음, 기본), en = `/en/…` — 기존 한국어 URL은 바꾸지 않는다
+- `locales[].language`(`ko-KR`·`en-US`) + `i18n.baseUrl` 필수 — html lang·hreflang·og:locale이 여기서 나온다
+- head: `useAppSeo`의 `useLocaleHead({ lang: true, seo: true })` → html lang·hreflang(x-default=ko)·og:locale. canonical은 페이지가 정규화해 직접 지정(i18n canonical·og:url 제외)
+- **번역 없는 페이지는 영어판을 만들지 않는다** — 블로그는 `defineI18nRoute({ locales: ['ko'] })` (`/en/blog` 404, hreflang 없음)
+- 내부 링크는 `useLocalePath()` 경유. 블로그 링크는 `localePath('/blog', 'ko')`
+- **브라우저 언어 자동 리디렉션 금지** (`detectBrowserLanguage: false`) — JS를 렌더링하는 Googlebot(en-US)이 `/` → `/en`으로 이동해 한국어판이 색인에서 빠질 수 있음
+- sitemap: `sitemaps: false`로 단일 `/sitemap.xml` 유지(ko·en `xhtml:link` alternate 자동)
 
 ## 앱 WebView 분기
 
@@ -48,7 +53,7 @@ useAppSeo에서 window / isPwa 사용          → 금지 (SSR)
 
 1. `bun run build` 성공
 2. `/robots.txt`, `/sitemap.xml`, `/llms.txt` 응답 확인
-3. `/testing` noindex, sitemap 미포함
+3. `/ai/components`·`/en/ai/components` noindex, sitemap 미포함 / `/en/*` hreflang 상호 참조
 4. `bunx nuxi typecheck` + `bun run lint`
 
 ## 커맨드
