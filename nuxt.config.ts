@@ -552,6 +552,14 @@ export default defineNuxtConfig({
   // i18n 경로(/en/ai/components)는 @nuxtjs/robots가 자동 추가
   robots: {
     disallow: ['/ai/components'],
+    // 학습 봇 차단 (dewdew 결정 2026-12-03) — 검색·인용 봇(Googlebot·Bingbot·Yeti·OAI-SearchBot·Claude-SearchBot·PerplexityBot)은 * 규칙으로 허용
+    // Google-Extended·Applebot-Extended는 학습 사용 토큰이라 막아도 Google 검색·AI Overviews·Siri 노출에는 영향 없음
+    groups: [
+      {
+        userAgent: ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Bytespider'],
+        disallow: ['/'],
+      },
+    ],
   },
   schemaOrg: {
     identity: {

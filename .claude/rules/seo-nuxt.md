@@ -32,6 +32,13 @@
 - 내부 링크는 `useLocalePath()` 경유. 블로그 링크는 `localePath('/blog', 'ko')`
 - **브라우저 언어 자동 리디렉션 금지** (`detectBrowserLanguage: false`) — JS를 렌더링하는 Googlebot(en-US)이 `/` → `/en`으로 이동해 한국어판이 색인에서 빠질 수 있음
 - sitemap: `sitemaps: false`로 단일 `/sitemap.xml` 유지(ko·en `xhtml:link` alternate 자동)
+- hreflang은 `ko-KR`·`en-US`·`x-default`만(2자 코드 제외), 루트는 canonical과 같게 `/`로 끝냄. `og:locale:alternate`는 실제 언어판이 있는 언어만 — `useAppSeo`에서 정리
+
+## robots · JSON-LD
+
+- 검색·인용 봇은 `*`로 허용. **학습 봇은 차단**(2026-12-03 결정) — `robots.groups`에 GPTBot·ClaudeBot·Google-Extended·Applebot-Extended·CCBot·meta-externalagent·Bytespider `Disallow: /`
+- 화면에 없는 내용을 JSON-LD에 넣지 않는다 — FAQPage 사용 안 함(구 `useSchemaFaq` 삭제)
+- WebSite `@id`는 `/#website` 하나로 고정, WebPage `isPartOf`도 이를 가리킴
 
 ## 앱 WebView 분기
 
