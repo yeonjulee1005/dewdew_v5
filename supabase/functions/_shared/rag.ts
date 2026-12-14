@@ -348,6 +348,19 @@ const tryKeywordMatching = async (
     matched = true
   }
 
+  // 거주지·위치 — profile.location은 긴 프로필 문서의 한 줄이라 벡터 검색(0.7)에 잘 걸리지 않으므로 키워드로 직접 로드
+  if (matchKeywords(queryLower, ['어디 살', '어디살', '어디에 살', '어디 사세', '어디사세', '어디 사시', '사는 곳', '사는곳', '사시는 곳', '거주', '사는 지역', '사는 동네', '위치', 'where do you live', 'where are you based', 'live in', 'living in', 'based in', 'located', 'location', 'reside'])) {
+    if (!context.profile) {
+      const { data } = await supabase
+        .schema('resume')
+        .from('profile')
+        .select('*')
+        .single<Profile>()
+      context.profile = data
+    }
+    matched = true
+  }
+
   // 단점/부족한 점
   if (matchKeywords(queryLower, ['단점', '부족', '아쉬운', '개선', '약점', '한계', '어려움', 'weakness', 'weaknesses', 'improvement', 'limitation', 'challenge', 'difficulty', '부족한 점', '아쉬운 점', '개선점', '개선할 점'])) {
     const { data } = await supabase
