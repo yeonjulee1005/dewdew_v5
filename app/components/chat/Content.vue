@@ -19,8 +19,6 @@ type ExtendedUIMessage = {
   lang?: string | null
 }
 
-const { isMobile } = useDevice()
-const { width } = useWindowSize()
 const { renderUrl } = useImageStorage()
 const { t, tm, rt } = useI18n()
 const {
@@ -320,10 +318,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div
-    class="flex flex-col overflow-hidden bg-white dark:bg-neutral-900"
-    :class="[isMobile ? 'h-[calc(100vh-148px)]' : 'h-[calc(100vh-320px)]']"
-  >
+  <div class="flex-1 min-h-0 flex flex-col overflow-hidden bg-white dark:bg-neutral-900">
     <!-- 메시지 영역 -->
     <div
       ref="messagesContainer"
@@ -350,12 +345,12 @@ onUnmounted(() => {
           variant: 'subtle',
           side: 'left',
           ui: {
-            root: isMobile ? 'max-w-full ' : 'max-w-[80%]',
+            root: 'max-w-full sm:max-w-[80%]',
             content: 'text-lg break-keep bg-amber-100 dark:bg-amber-600/50 ring-0',
           },
         }"
         :ui="{
-          autoScroll: isMobile ? 'bottom-46' : 'bottom-54',
+          autoScroll: 'bottom-46 sm:bottom-54',
         }"
       >
         <!-- Assistant 메시지 Avatar -->
@@ -415,10 +410,7 @@ onUnmounted(() => {
     <!-- 입력 영역 -->
     <div class="p-4 space-y-4">
       <!-- 추천 질문 -->
-      <div
-        v-if="!isMobile"
-        class="relative -mx-4 px-4"
-      >
+      <div class="hidden sm:block relative -mx-4 px-4">
         <!-- 왼쪽 스크롤 버튼 -->
         <DdButton
           v-if="canScrollLeft"
@@ -475,8 +467,8 @@ onUnmounted(() => {
         :autoresize="true"
         variant="subtle"
         :ui="{
-          root: isMobile ? 'gap-2' : 'gap-0',
-          base: width < 360 ? 'text-lg' : 'text-xl',
+          root: 'gap-2 sm:gap-0',
+          base: 'text-lg min-[360px]:text-xl',
           body: 'break-keep',
           footer: 'pt-2',
           trailing: 'pe-0',
@@ -485,10 +477,8 @@ onUnmounted(() => {
       >
         <template #header>
           <DdSelect
-            v-if="isMobile"
             v-model="selectedSuggestion"
-            class="w-96"
-            :class="[isMobile ? '' : 'hidden']"
+            class="w-96 max-w-full sm:hidden"
             :items="suggestionItems"
             placeholder="Quick 질문"
             value-key="value"
@@ -564,7 +554,7 @@ onUnmounted(() => {
             </DdSelect>
             <span
               :class="[
-                isMobile ? 'text-sm' : 'text-md',
+                'text-sm sm:text-md',
                 'text-neutral-500 dark:text-neutral-400',
               ]"
             >

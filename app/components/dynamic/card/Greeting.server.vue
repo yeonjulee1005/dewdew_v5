@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const { isDesktop } = useDevice()
-
 const props = withDefaults(
   defineProps<{
     title?: string
@@ -41,8 +39,7 @@ const { ct } = await useContentLocale(() => props.lang)
           :aria-label="ct('dynamic.greeting.title', 'SOFTWARE ENGINEER')"
         />
         <span
-          class="w-fit font-anton text-2xl sm:text-5xl md:text-6xl bg-linear-to-tl from-amber-900 via-amber-400/90 to-orange-700 bg-clip-text text-transparent transform"
-          :class="[isDesktop ? 'absolute bottom-20 -left-18 max-w-66 rotate-270' : 'absolute bottom-1 left-1 w-full rotate-0']"
+          class="w-fit font-anton text-2xl sm:text-5xl md:text-6xl bg-linear-to-tl from-amber-900 via-amber-400/90 to-orange-700 bg-clip-text text-transparent transform absolute bottom-1 left-1 w-full rotate-0 lg:bottom-20 lg:-left-18 lg:w-fit lg:max-w-66 lg:rotate-270"
           :aria-label="ct('dynamic.greeting.title', 'SOFTWARE ENGINEER')"
         >
           {{ ct('dynamic.greeting.title') }}

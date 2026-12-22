@@ -47,7 +47,10 @@ definePageMeta({
       <HobbyCarousel :title="$t('aiComponents.hobbyCarousel')" />
       <SocialLinks :title="$t('aiComponents.socialLinks')" />
       <ImageCarousel :title="$t('aiComponents.imageCarousel')" />
-      <ContactForm :title="$t('aiComponents.contactForm')" />
+      <!-- .client 컴포넌트를 직접 import하면 Nuxt의 client-only 처리가 빠져 서버 자리표시와 hydration이 어긋남 → ClientOnly로 hydration 이후 마운트 -->
+      <ClientOnly>
+        <ContactForm :title="$t('aiComponents.contactForm')" />
+      </ClientOnly>
     </div>
   </div>
 </template>

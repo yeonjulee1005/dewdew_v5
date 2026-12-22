@@ -28,7 +28,7 @@ useHead({
 </script>
 
 <template>
-  <div class="h-fit bg-white dark:bg-neutral-900">
+  <div class="flex-1 min-h-0 flex flex-col bg-white dark:bg-neutral-900">
     <h1 class="sr-only">
       {{ $t('pageTitle.ai') }}
     </h1>

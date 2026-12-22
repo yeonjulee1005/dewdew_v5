@@ -4,7 +4,6 @@ import { track } from '@vercel/analytics'
 const route = useRoute()
 const localePath = useLocalePath()
 const routeBaseName = useRouteBaseName()
-const { isDesktopOrTablet, isMobileOrTablet } = useDevice()
 const { t } = useI18n()
 
 const slideoverTrigger = ref(false)
@@ -25,7 +24,7 @@ const handlePagination = (path: string, external: boolean = false) => {
 <template>
   <div
     class="relative w-dvw xl:w-[1024px] flex flex-col"
-    :class="routeBaseName(route) === 'ai' ? 'h-screen' : 'min-h-screen'"
+    :class="routeBaseName(route) === 'ai' ? 'h-dvh' : 'min-h-dvh'"
   >
     <header class="h-20 flex items-center justify-between gap-x-4 px-4 shrink-0">
       <NuxtImg
@@ -42,12 +41,14 @@ const handlePagination = (path: string, external: boolean = false) => {
         @click="navigateTo(localePath('/ai'))"
       />
       <div class="flex-auto" />
-      <AForecast v-if="isDesktopOrTablet" />
-      <APresence v-if="isDesktopOrTablet" />
+      <!-- 기기 판별(useDevice) 대신 CSS로 표시 — 프리렌더 HTML과 모바일 클라이언트의 DOM이 달라지지 않게 -->
+      <div class="hidden sm:flex items-center gap-x-4">
+        <AForecast />
+        <APresence />
+      </div>
       <DdSeparator
-        v-if="isDesktopOrTablet"
         orientation="vertical"
-        class="h-6"
+        class="hidden sm:flex h-6"
         :ui="{
           border: 'border-amber-500',
         }"
@@ -96,15 +97,11 @@ const handlePagination = (path: string, external: boolean = false) => {
           </template>
           <template #body>
             <div class="h-full flex flex-col space-y-4">
-              <AForecast
-                v-if="isMobileOrTablet"
-                class="my-4"
-              />
-              <APresence
-                v-if="isMobileOrTablet"
-                class="w-fit mb-3"
-              />
-              <DdSeparator v-if="isMobileOrTablet" />
+              <div class="sm:hidden flex flex-col">
+                <AForecast class="my-4" />
+                <APresence class="w-fit mb-3" />
+                <DdSeparator />
+              </div>
               <div class="space-y-2">
                 <ATooltipButton
                   custom-class="w-full cursor-pointer"
@@ -204,9 +201,9 @@ const handlePagination = (path: string, external: boolean = false) => {
         </DdSlideover>
       </nav>
     </header>
-    <main class="flex-1 flex flex-col">
+    <main class="flex-1 min-h-0 flex flex-col">
       <slot />
     </main>
-    <AFooterGroup />
+    <AFooterGroup class="shrink-0" />
   </div>
 </template>

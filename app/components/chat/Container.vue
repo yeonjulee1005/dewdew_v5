@@ -7,7 +7,7 @@ const { initError, loadGreeting } = useChat()
 </script>
 
 <template>
-  <div class="h-fit">
+  <div class="flex-1 min-h-0 flex flex-col">
     <!-- 에러 상태 -->
     <ChatError
       v-if="initError"

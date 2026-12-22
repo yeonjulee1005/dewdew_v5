@@ -3,7 +3,6 @@ import AFooterMenu from './Menu.vue'
 import AFooterSns from './Sns.server.vue'
 import AFooterInformation from './Information.server.vue'
 
-const { isMobile } = useDevice()
 const { t } = useI18n()
 
 const accordionItems = [
@@ -14,16 +13,12 @@ const accordionItems = [
 </script>
 
 <template>
-  <footer
-    class="w-full h-fit flex flex-col gap-y-2 items-center justify-center mb-4"
-    :class="[isMobile ? 'mt-2 px-4' : 'mt-6 px-4']"
-  >
+  <footer class="w-full h-fit flex flex-col gap-y-2 items-center justify-center mb-4 px-4 mt-2 sm:mt-6">
     <DdAccordion
-      v-if="isMobile"
+      class="accordion-reverse sm:hidden"
       :items="accordionItems"
       type="single"
       trailing-icon="i-lucide-chevron-up"
-      class="accordion-reverse"
       :ui="{
         root: 'w-full',
         item: 'border-none',
@@ -40,12 +35,12 @@ const accordionItems = [
       </template>
     </DdAccordion>
 
-    <template v-else>
+    <div class="hidden sm:flex w-full flex-col gap-y-2 items-center">
       <div class="footer-zigzag" />
       <AFooterMenu />
       <AFooterSns />
       <AFooterInformation />
-    </template>
+    </div>
   </footer>
 </template>
 
