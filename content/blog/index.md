@@ -34,6 +34,9 @@ head:
 
 ::card-group
 
+::card{title="2026년 회고 (20261222)" color="secondary" icon="i-lucide-external-link" to="/blog/20261222" target="_self"}
+::
+
 ::card{title="신년에 바라보는 2025년 회고 (20260103)" color="secondary" icon="i-lucide-external-link" to="/blog/20260103" target="_self"}
 ::
 
