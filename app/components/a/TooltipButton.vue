@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const { isMobile } = useDevice()
-
 withDefaults(
   defineProps<{
     hideTooltip?: boolean
@@ -119,7 +117,7 @@ defineEmits([
         customClass,
         roundButton ? 'rounded-full' : 'rounded-md',
         buttonVariant === 'outline' ? 'text-neutral-500 dark:text-neutral-400 ring-neutral-300 dark:ring-neutral-300 focus:ring-neutral-400 dark:focus:ring-neutral-400' : '',
-        buttonSize === 'xl' && isMobile ? 'text-sm' : buttonSize === 'xl' ? 'text-base' : '',
+        buttonSize === 'xl' ? 'text-sm sm:text-base' : '',
         buttonCustomPadding || '',
         'cursor-pointer',
       ]"

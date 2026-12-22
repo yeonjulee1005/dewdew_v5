@@ -16,7 +16,7 @@ defineEmits([
 </script>
 
 <template>
-  <div class="flex flex-col items-center justify-center h-full p-8 text-center">
+  <div class="flex-1 min-h-0 flex flex-col items-center justify-center p-8 text-center">
     <DdIcon
       name="i-lucide-message-circle-warning"
       class="w-16 h-16 text-red-500 mb-4"
