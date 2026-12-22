@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const { isDesktopOrTablet } = useDevice()
 const { url } = useImageStorage()
 
 const props = withDefaults(
@@ -70,9 +69,9 @@ const formatDate = (dateString: string | null) => formatYearMonth(dateString)
                     {{ education.degree }}
                   </span>
                   <DdSeparator
-                    v-if="education.degree && isDesktopOrTablet"
+                    v-if="education.degree"
                     orientation="vertical"
-                    class="h-4"
+                    class="hidden sm:flex h-4"
                   />
                   <div class="flex flex-wrap items-center gap-2 text-md text-neutral-700 dark:text-neutral-300">
                     <span>{{ formatDate(education.start_date) }}</span>

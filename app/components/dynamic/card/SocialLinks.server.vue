@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { track } from '@vercel/analytics/server'
 
-const { isMobile } = useDevice()
-
 const props = withDefaults(
   defineProps<{
     title?: string
@@ -53,7 +51,7 @@ const clickSocialLink = (url: string) => {
         </h3>
         <DdPageGrid
           v-if="socialLinksData && socialLinksData.length > 0"
-          :ui="{ base: `relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ${isMobile ? 'justify-start' : 'justify-center'}` }"
+          :ui="{ base: `relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 justify-start sm:justify-center` }"
         >
           <DdPageCard
             v-for="(link, index) in socialLinksData"

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const { isDesktopOrTablet } = useDevice()
-
 const props = withDefaults(
   defineProps<{
     title?: string
@@ -72,9 +70,9 @@ const handleCertificationClick = (url: string | null | undefined) => {
                     {{ certification.description }}
                   </p>
                   <DdSeparator
-                    v-if="certification.issuer && (certification.issue_date || certification.expiry_date) && isDesktopOrTablet"
+                    v-if="certification.issuer && (certification.issue_date || certification.expiry_date)"
                     orientation="vertical"
-                    class="h-4"
+                    class="hidden sm:flex h-4"
                   />
                   <div
                     v-if="certification.issue_date || certification.expiry_date"

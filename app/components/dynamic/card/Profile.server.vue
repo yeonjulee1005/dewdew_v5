@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const { isDesktopOrTablet } = useDevice()
 const { url } = useImageStorage()
 
 const props = withDefaults(
@@ -56,10 +55,7 @@ const personalityData = computed(() => {
           :alt="profilesData?.profile?.full_name || 'Profile image'"
           loading="lazy"
         />
-        <div
-          class="flex flex-col items-start gap-y-2"
-          :class="[isDesktopOrTablet ? 'max-w-[380px]' : 'max-w-full']"
-        >
+        <div class="flex flex-col items-start gap-y-2 max-w-full sm:max-w-[380px]">
           <h4 class="flex flex-wrap justify-start items-end gap-x-2">
             <span class="text-2xl font-bold">
               {{ profilesData?.profile?.full_name }}

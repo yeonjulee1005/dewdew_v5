@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const { isMobile } = useDevice()
 const { url } = useImageStorage()
 
 const props = withDefaults(
@@ -143,10 +142,10 @@ const isImageLoading = (imageUrl: string) => {
             v-model="selectedYear"
             :items="tabs"
             size="xl"
-            :orientation="isMobile ? 'vertical' : 'horizontal'"
+            orientation="horizontal"
             :ui="{
               root: 'flex-col',
-              list: isMobile ? 'relative w-full flex p-1 group' : 'relative flex p-1 group overflow-x-auto',
+              list: 'relative w-full flex p-1 group overflow-x-auto',
             }"
           >
             <template #content="{ item }">
@@ -188,7 +187,7 @@ const isImageLoading = (imageUrl: string) => {
                             'opacity-0': isImageLoading(image.image_url),
                             'opacity-100': !isImageLoading(image.image_url),
                           },
-                          isMobile ? 'max-h-[300px]' : 'max-h-[600px]',
+                          'max-h-[300px] sm:max-h-[600px]',
                         ]"
                         format="webp"
                         :quality="60"
