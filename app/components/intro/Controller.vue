@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { track } from '@vercel/analytics'
-import AThemeChange from '../a/ThemeChange.client.vue'
 
 const localePath = useLocalePath()
 

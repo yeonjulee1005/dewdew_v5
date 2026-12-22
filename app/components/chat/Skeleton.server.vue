@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col h-full">
+  <div class="flex-1 min-h-0 flex flex-col">
     <!-- 메시지 영역 스켈레톤 -->
     <div class="flex-1 p-4 space-y-4">
       <div class="flex items-start gap-3 animate-pulse">
