@@ -167,6 +167,11 @@ export default defineNuxtConfig({
           },
         }),
       },
+      // 2026년 회고 파일명 정정(20261222 → 20261223) — 이미 공유된 옛 URL 보존
+      '/blog/20261222': {
+        prerender: false,
+        redirect: { to: '/blog/20261223', statusCode: 301 },
+      },
       // 블로그 페이지: prerender하여 정적 파일로 생성
       // Vercel 서버리스 환경에서 better-sqlite3 에러를 방지하기 위해
       // 모든 블로그 페이지를 빌드 시점에 prerender
