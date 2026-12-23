@@ -322,7 +322,7 @@ watch(() => blog.value, () => {
         highlight
         highlight-color="neutral"
         :ui="{
-          root: 'mx-4 sticky top-0',
+          root: 'mx-4 sm:mx-4 lg:ms-0 lg:me-4 xl:-me-6 sticky top-0',
         }"
         @click:link="track('toc_click', { link: $event.target.href })"
       />
